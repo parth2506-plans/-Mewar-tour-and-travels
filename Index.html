@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Mewar Tour and Travels – Ertiga taxi, mini bus and large bus services near Sanwariya Setji Mandir, Bhadsoda, Bhadesar, Chittorgarh, Rajasthan. Owner: Kailash Choudhary. Call: 9784410395."/>
+  <title>Mewar Tour and Travels | Taxi & Bus Service – Bhadsoda, Chittorgarh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --saffron: #E8611A; --deep-saffron: #C44E0F; --gold: #F5A623;
+      --cream: #FFF8EF; --text-dark: #1C1107; --text-mid: #5A3B1E;
+      --text-light: #9A7355; --white: #FFFFFF; --card-bg: #FFFAF4;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .slide-in        { opacity:0; transform:translateX(-60px); transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1); }
+    .slide-in.visible{ opacity:1; transform:translateX(0); }
+    .slide-in-right        { opacity:0; transform:translateX(60px); transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1); }
+    .slide-in-right.visible{ opacity:1; transform:translateX(0); }
+    .slide-up        { opacity:0; transform:translateY(40px); transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1); }
+    .slide-up.visible{ opacity:1; transform:translateY(0); }
+    .stagger-1{transition-delay:.05s!important} .stagger-2{transition-delay:.13s!important}
+    .stagger-3{transition-delay:.21s!important} .stagger-4{transition-delay:.29s!important}
+    .stagger-5{transition-delay:.37s!important} .stagger-6{transition-delay:.45s!important}
+    .stagger-7{transition-delay:.53s!important} .stagger-8{transition-delay:.61s!important}
+    .typewriter { border-right:2px solid var(--saffron); }
+    .typewriter.typing-done { border-right:none; }
+
+    /* ── NAV ── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      background:rgba(28,17,7,0.93); backdrop-filter:blur(14px);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 5%; height:68px; border-bottom:2px solid var(--saffron);
+    }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo .lotus { font-size:26px; }
+    .nav-logo span { font-family:'Playfair Display',serif; color:var(--gold); font-size:1.12rem; line-height:1.2; }
+    .nav-logo span small { display:block; font-size:.63rem; color:#ccc; font-family:'Nunito',sans-serif; font-weight:500; letter-spacing:1px; text-transform:uppercase; }
+    .nav-links { display:flex; gap:28px; list-style:none; }
+    .nav-links a { color:#ddd; text-decoration:none; font-size:.92rem; font-weight:600; letter-spacing:.5px; transition:color .2s; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-cta { background:var(--saffron)!important; color:white!important; padding:8px 18px; border-radius:24px; }
+    .nav-cta:hover { background:var(--deep-saffron)!important; }
+    .hamburger { display:none; cursor:pointer; }
+    .hamburger div { width:24px; height:2px; background:var(--gold); margin:5px 0; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height:100vh; position:relative; overflow:hidden;
+      display:flex; align-items:center; padding:100px 5% 60px;
+    }
+    /* Layered background: real temple photo + dark overlay + warm gradient */
+    .hero-bg {
+      position:absolute; inset:0; z-index:0;
+      background-image:
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Sanwariya_Seth_Temple_Chittorgarh.jpg/1280px-Sanwariya_Seth_Temple_Chittorgarh.jpg');
+      background-size:cover; background-position:center top;
+      filter:brightness(0.38) saturate(1.1);
+      transform:scale(1.04);
+      animation: slowZoom 18s ease-in-out infinite alternate;
+    }
+    /* Fallback artistic background if image doesn't load */
+    .hero-bg-fallback {
+      position:absolute; inset:0; z-index:0;
+      background:
+        radial-gradient(ellipse at 30% 60%, rgba(232,97,26,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(245,166,35,0.18) 0%, transparent 45%),
+        radial-gradient(ellipse at 60% 90%, rgba(123,27,27,0.3) 0%, transparent 50%),
+        linear-gradient(160deg,#0e0804 0%,#2a1005 40%,#1a0c04 100%);
+    }
+    /* Floating temple silhouette SVG art */
+    .hero-art {
+      position:absolute; right:0; bottom:0; z-index:1;
+      width:52%; max-width:620px; opacity:0.13; pointer-events:none;
+    }
+    .hero-overlay {
+      position:absolute; inset:0; z-index:1;
+      background:linear-gradient(100deg, rgba(10,5,2,0.88) 0%, rgba(10,5,2,0.55) 50%, rgba(10,5,2,0.2) 100%);
+    }
+    /* Warm light rays effect */
+    .hero-rays {
+      position:absolute; inset:0; z-index:1; pointer-events:none;
+      background:
+        conic-gradient(from 200deg at 80% 50%,
+          transparent 0deg, rgba(245,166,35,0.04) 10deg,
+          transparent 20deg, rgba(232,97,26,0.05) 30deg,
+          transparent 50deg);
+    }
+    /* Floating orbs */
+    .orb {
+      position:absolute; border-radius:50%; pointer-events:none; z-index:1;
+    }
+    .orb-1 { width:320px; height:320px; top:-60px; right:20%; background:radial-gradient(circle,rgba(245,166,35,0.12),transparent 70%); animation:floatOrb 8s ease-in-out infinite; }
+    .orb-2 { width:200px; height:200px; bottom:10%; right:10%; background:radial-gradient(circle,rgba(232,97,26,0.15),transparent 70%); animation:floatOrb 6s ease-in-out infinite reverse; }
+
+    .hero-content { position:relative; z-index:2; max-width:660px; }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(232,97,26,0.2); border:1px solid rgba(232,97,26,0.5);
+      color:var(--gold); font-size:.78rem; font-weight:700;
+      letter-spacing:1.5px; text-transform:uppercase;
+      padding:6px 16px; border-radius:20px; margin-bottom:22px;
+      animation:fadeUp .7s ease both; backdrop-filter:blur(6px);
+    }
+    .hero-title {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.4rem,5.5vw,3.8rem); line-height:1.13;
+      color:var(--white); margin-bottom:20px;
+      animation:fadeUp .7s .2s ease both;
+      text-shadow:0 2px 20px rgba(0,0,0,0.5);
+    }
+    .hero-title .accent { color:var(--gold); }
+    .hero-sub {
+      font-size:1.05rem; color:rgba(255,255,255,0.85); line-height:1.75;
+      margin-bottom:36px; max-width:500px;
+      animation:fadeUp .7s .4s ease both;
+    }
+    .hero-btns { display:flex; gap:16px; flex-wrap:wrap; animation:fadeUp .7s .55s ease both; }
+    .btn-primary {
+      background:var(--saffron); color:white;
+      padding:14px 32px; border-radius:30px; font-weight:700; font-size:1rem;
+      text-decoration:none; box-shadow:0 8px 24px rgba(232,97,26,0.4);
+      transition:transform .2s,box-shadow .2s,background .2s;
+    }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(232,97,26,0.5); background:var(--deep-saffron); }
+    .btn-secondary {
+      background:rgba(255,255,255,0.08); color:var(--gold);
+      padding:14px 32px; border-radius:30px; font-weight:700; font-size:1rem;
+      text-decoration:none; border:2px solid var(--gold);
+      transition:background .2s,color .2s; backdrop-filter:blur(6px);
+    }
+    .btn-secondary:hover { background:var(--gold); color:#1C1107; }
+    .hero-stats { display:flex; gap:40px; flex-wrap:wrap; margin-top:52px; animation:fadeUp .7s .7s ease both; }
+    .stat-item { text-align:left; }
+    .stat-divider { width:1px; background:rgba(255,255,255,0.15); align-self:stretch; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:800; color:var(--gold); }
+    .stat-label { font-size:.78rem; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:1px; }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+      z-index:2; display:flex; flex-direction:column; align-items:center; gap:6px;
+      color:rgba(255,255,255,0.4); font-size:.72rem; letter-spacing:2px; text-transform:uppercase;
+      animation:fadeUp 1s 1.2s ease both;
+    }
+    .scroll-mouse {
+      width:22px; height:34px; border:2px solid rgba(255,255,255,0.25); border-radius:11px;
+      display:flex; justify-content:center; padding-top:5px;
+    }
+    .scroll-dot { width:3px; height:6px; background:var(--gold); border-radius:2px; animation:scrollDot 1.8s ease-in-out infinite; }
+
+    /* ── SECTION COMMON ── */
+    section { padding:80px 5%; }
+    .section-tag { display:inline-block; color:var(--saffron); font-size:.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3.5vw,2.6rem); color:var(--text-dark); margin-bottom:14px; line-height:1.25; }
+    .section-sub { color:var(--text-light); font-size:1.02rem; line-height:1.65; max-width:560px; }
+    .text-center { text-align:center; }
+    .text-center .section-sub { margin:0 auto; }
+
+    /* ── SERVICES ── */
+    #services { background:var(--cream); }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; margin-top:50px; }
+    .service-card {
+      background:var(--card-bg); border:1px solid #f0e0cc; border-radius:16px; padding:34px 28px;
+      transition:transform .25s,box-shadow .25s,border-color .25s; position:relative; overflow:hidden;
+    }
+    .service-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--saffron),var(--gold)); transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
+    .service-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(90,40,10,.12); border-color:#e8c8a0; }
+    .service-card:hover::before { transform:scaleX(1); }
+    .service-icon { font-size:2.8rem; margin-bottom:18px; }
+    .service-name { font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--text-dark); margin-bottom:10px; }
+    .service-desc { color:var(--text-mid); font-size:.93rem; line-height:1.65; margin-bottom:18px; }
+    .service-features { list-style:none; }
+    .service-features li { color:var(--text-light); font-size:.87rem; padding:4px 0; display:flex; align-items:center; gap:8px; }
+    .service-features li::before { content:"✦"; color:var(--saffron); font-size:.65rem; }
+
+    /* ── FLEET ── */
+    #fleet { background:#FFF3E8; }
+    .fleet-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; margin-top:50px; }
+    .fleet-card { background:white; border-radius:18px; overflow:hidden; border:1px solid #f0dfc8; transition:transform .25s,box-shadow .25s; }
+    .fleet-card:hover { transform:translateY(-5px); box-shadow:0 14px 36px rgba(90,40,10,.1); }
+    .fleet-img { height:170px; display:flex; align-items:center; justify-content:center; font-size:5rem; background:linear-gradient(135deg,#FFF3E8,#FFE0C0); position:relative; }
+    .fleet-badge { position:absolute; top:12px; right:12px; background:var(--saffron); color:white; font-size:.7rem; font-weight:700; padding:4px 10px; border-radius:12px; }
+    .fleet-info { padding:24px; }
+    .fleet-name { font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--text-dark); margin-bottom:6px; }
+    .fleet-cap { color:var(--saffron); font-weight:700; font-size:.9rem; margin-bottom:12px; }
+    .fleet-tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .fleet-tag { background:#FFF3E8; color:var(--text-mid); font-size:.78rem; font-weight:600; padding:4px 12px; border-radius:20px; border:1px solid #f0dfc8; }
+
+    /* ── DESTINATIONS ── */
+    #destinations { background:var(--cream); }
+    .dest-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; margin-top:50px; }
+    .dest-card {
+      border-radius:16px; overflow:hidden; position:relative;
+      height:200px; cursor:default;
+      transition:transform .3s,box-shadow .3s;
+      box-shadow:0 4px 16px rgba(0,0,0,0.12);
+    }
+    .dest-card:hover { transform:translateY(-6px) scale(1.02); box-shadow:0 16px 40px rgba(0,0,0,0.22); }
+    .dest-photo {
+      position:absolute; inset:0;
+      background-size:cover; background-position:center;
+      transition:transform .5s ease;
+    }
+    .dest-card:hover .dest-photo { transform:scale(1.08); }
+    .dest-photo-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(0deg, rgba(15,7,2,0.82) 0%, rgba(15,7,2,0.3) 55%, transparent 100%);
+    }
+    .dest-body {
+      position:absolute; bottom:0; left:0; right:0;
+      padding:18px 16px 14px;
+      z-index:2;
+    }
+    .dest-name { font-family:'Playfair Display',serif; font-size:1.1rem; color:white; font-weight:700; margin-bottom:4px; text-shadow:0 1px 6px rgba(0,0,0,0.5); }
+    .dest-dist { color:rgba(255,255,255,0.7); font-size:.8rem; }
+    .dest-tag {
+      position:absolute; top:10px; left:10px; z-index:2;
+      background:rgba(232,97,26,0.88); color:white; font-size:.65rem; font-weight:700;
+      padding:3px 9px; border-radius:10px; text-transform:uppercase; letter-spacing:.5px;
+      backdrop-filter:blur(4px);
+    }
+
+    /* ── WHY US ── */
+    #why { background:linear-gradient(135deg,#1C1107 0%,#2E1608 100%); color:white; }
+    #why .section-title { color:white; }
+    #why .section-sub { color:#ccc; }
+    #why .section-tag { color:var(--gold); }
+    .why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:28px; margin-top:50px; }
+    .why-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:30px 24px; transition:background .25s,border-color .25s; }
+    .why-card:hover { background:rgba(232,97,26,.12); border-color:rgba(232,97,26,.3); }
+    .why-icon { font-size:2.4rem; margin-bottom:16px; }
+    .why-title { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--gold); margin-bottom:10px; }
+    .why-desc { color:#bbb; font-size:.9rem; line-height:1.65; }
+
+    /* ── ABOUT ── */
+    #about { background:white; }
+    .about-wrap { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+    .about-visual { display:flex; align-items:center; justify-content:center; }
+    .about-circle { width:300px; height:300px; border-radius:50%; background:linear-gradient(135deg,#FFF3E8,#FFE0C0); display:flex; align-items:center; justify-content:center; font-size:8rem; box-shadow:0 20px 60px rgba(232,97,26,.15); position:relative; }
+    .about-circle::before { content:''; position:absolute; inset:-12px; border-radius:50%; border:2px dashed rgba(232,97,26,.3); animation:spin 20s linear infinite; }
+    .about-list { list-style:none; margin-top:22px; }
+    .about-list li { display:flex; gap:12px; align-items:flex-start; margin-bottom:16px; font-size:.95rem; color:var(--text-mid); line-height:1.55; }
+    .about-list li span.icon { font-size:1.3rem; flex-shrink:0; margin-top:1px; }
+
+    /* ── CONTACT ── */
+    #contact { background:linear-gradient(160deg,#FFF8EF,#FFF3E0); }
+    .contact-wrap { display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:50px; }
+    .contact-info-item { display:flex; gap:16px; align-items:flex-start; margin-bottom:28px; }
+    .contact-info-icon { width:48px; height:48px; flex-shrink:0; background:linear-gradient(135deg,var(--saffron),var(--gold)); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
+    .contact-info-label { font-size:.78rem; font-weight:700; color:var(--text-light); text-transform:uppercase; letter-spacing:1px; margin-bottom:5px; }
+    .contact-info-value { font-size:1rem; color:var(--text-dark); font-weight:600; }
+    .contact-info-note { font-size:.84rem; color:var(--text-light); }
+    .contact-form { background:white; border-radius:20px; padding:36px; box-shadow:0 8px 30px rgba(90,40,10,.08); }
+    .form-title { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--text-dark); margin-bottom:24px; }
+    .form-group { margin-bottom:18px; }
+    .form-group label { display:block; font-size:.84rem; font-weight:700; color:var(--text-mid); margin-bottom:6px; }
+    .form-group input,.form-group select,.form-group textarea { width:100%; padding:12px 16px; border:1.5px solid #e8d5c0; border-radius:10px; font-family:'Nunito',sans-serif; font-size:.95rem; color:var(--text-dark); background:#FFFAF4; outline:none; transition:border-color .2s,box-shadow .2s; }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--saffron); box-shadow:0 0 0 3px rgba(232,97,26,.12); }
+    .form-group textarea { height:90px; resize:vertical; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .form-submit { width:100%; background:var(--saffron); color:white; border:none; padding:14px; border-radius:30px; font-family:'Nunito',sans-serif; font-size:1rem; font-weight:700; cursor:pointer; transition:background .2s,transform .2s; margin-top:6px; }
+    .form-submit:hover { background:var(--deep-saffron); transform:translateY(-1px); }
+    .whatsapp-btn { display:flex; align-items:center; justify-content:center; gap:10px; background:#25D366; color:white; width:100%; padding:14px; border-radius:30px; text-decoration:none; font-weight:700; font-size:1rem; margin-top:12px; transition:background .2s,transform .2s; }
+    .whatsapp-btn:hover { background:#1ebe5c; transform:translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer { background:var(--text-dark); color:#ccc; padding:48px 5% 24px; }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:48px; margin-bottom:36px; }
+    .footer-brand .logo-wrap { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+    .footer-brand .lotus { font-size:2rem; }
+    .footer-brand .brand-text { font-family:'Playfair Display',serif; color:var(--gold); font-size:1.1rem; }
+    .footer-brand p { font-size:.9rem; line-height:1.65; color:#aaa; max-width:280px; }
+    .footer-links h4 { color:var(--gold); font-size:.88rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:16px; font-weight:700; }
+    .footer-links ul { list-style:none; }
+    .footer-links li { margin-bottom:10px; }
+    .footer-links a { color:#aaa; text-decoration:none; font-size:.9rem; transition:color .2s; }
+    .footer-links a:hover { color:var(--gold); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:24px; text-align:center; font-size:.85rem; color:#777; }
+
+    /* ── FLOAT WHATSAPP ── */
+    .float-wa { position:fixed; bottom:28px; right:28px; z-index:999; background:#25D366; color:white; width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.7rem; box-shadow:0 6px 20px rgba(37,211,102,.4); text-decoration:none; animation:pulse-wa 2.5s infinite; transition:transform .2s; }
+    .float-wa:hover { transform:scale(1.1); }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes spin { to{transform:rotate(360deg)} }
+    @keyframes pulse-wa { 0%,100%{box-shadow:0 6px 20px rgba(37,211,102,.4)} 50%{box-shadow:0 6px 32px rgba(37,211,102,.75)} }
+    @keyframes slowZoom { from{transform:scale(1.04)} to{transform:scale(1.12)} }
+    @keyframes floatOrb { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-24px)} }
+    @keyframes scrollDot { 0%{opacity:1;transform:translateY(0)} 80%{opacity:0;transform:translateY(10px)} 100%{opacity:0} }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .about-wrap,.contact-wrap{grid-template-columns:1fr}
+      .footer-top{grid-template-columns:1fr 1fr}
+      .about-visual{display:none}
+    }
+    @media(max-width:640px){
+      nav{padding:0 4%}
+      .nav-links{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(28,17,7,.97);flex-direction:column;padding:24px;gap:20px;z-index:999}
+      .nav-links.open{display:flex}
+      .hamburger{display:block}
+      .hero-btns{flex-direction:column}
+      .hero-stats{gap:24px}
+      .footer-top{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+      .dest-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOAT WHATSAPP -->
+<a href="https://wa.me/919784410395?text=Hello%20Kailash%20ji%2C%20I%20need%20to%20book%20a%20taxi%2Fbus%20from%20Sanwariya%20Mandir" class="float-wa" target="_blank" title="WhatsApp Kailash ji">💬</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="lotus">🚗</span>
+    <span>Mewar Tour and Travels<small>Bhadsoda • Bhadesar • Chittorgarh</small></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Layered creative background -->
+  <div class="hero-bg-fallback"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-rays"></div>
+  <div class="hero-overlay"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Artistic temple silhouette -->
+  <svg class="hero-art" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Temple base -->
+    <rect x="150" y="300" width="200" height="80" fill="rgba(245,166,35,0.6)"/>
+    <!-- Main shikhara -->
+    <polygon points="250,20 200,150 300,150" fill="rgba(245,166,35,0.7)"/>
+    <polygon points="250,60 215,160 285,160" fill="rgba(232,97,26,0.5)"/>
+    <!-- Middle tier -->
+    <rect x="180" y="150" width="140" height="60" fill="rgba(245,166,35,0.6)"/>
+    <polygon points="250,90 220,155 280,155" fill="rgba(245,166,35,0.4)"/>
+    <!-- Lower tier -->
+    <rect x="160" y="210" width="180" height="50" fill="rgba(232,97,26,0.5)"/>
+    <!-- Small side spires -->
+    <polygon points="170,180 155,240 185,240" fill="rgba(245,166,35,0.5)"/>
+    <polygon points="330,180 315,240 345,240" fill="rgba(245,166,35,0.5)"/>
+    <!-- Door -->
+    <rect x="225" y="255" width="50" height="45" rx="25" fill="rgba(28,17,7,0.6)"/>
+    <!-- Steps -->
+    <rect x="140" y="355" width="220" height="10" rx="2" fill="rgba(245,166,35,0.4)"/>
+    <rect x="130" y="365" width="240" height="10" rx="2" fill="rgba(245,166,35,0.3)"/>
+    <!-- Decorative flags -->
+    <line x1="250" y1="20" x2="250" y2="0" stroke="rgba(245,166,35,0.6)" stroke-width="2"/>
+    <polygon points="250,0 270,8 250,16" fill="rgba(232,97,26,0.7)"/>
+    <!-- Lamp/diya -->
+    <circle cx="250" cy="340" r="5" fill="rgba(245,166,35,0.8)"/>
+    <circle cx="220" cy="345" r="4" fill="rgba(245,166,35,0.6)"/>
+    <circle cx="280" cy="345" r="4" fill="rgba(245,166,35,0.6)"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">🙏 Jai Sanwariya Seth Ji &nbsp;|&nbsp; Kailash Choudhary – Prop.</div>
+    <h1 class="hero-title">
+      Mewar Tour<br/>&amp; <span class="accent">Travels</span> —<br/>Your Ride Near<br/>Sanwariya Mandir
+    </h1>
+    <p class="hero-sub">
+      Ertiga taxi, mini bus &amp; large bus services from Bhadsoda, Bhadesar, Chittorgarh. Safe, comfortable and affordable rides for pilgrims, picnics, tours &amp; marriage functions across Rajasthan.
+    </p>
+    <div class="hero-btns">
+      <!-- FIX 1: Direct phone call on click -->
+      <a href="tel:+919784410395" class="btn-primary">📞 Call: 97844 10395</a>
+      <!-- FIX 2: Smooth scroll to services section -->
+      <a href="#services" class="btn-secondary" onclick="smoothTo(event,'services')">Explore Services ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">5000+</div><div class="stat-label">Happy Tourists</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Vehicle Types</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Available</div></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="text-center">
+    <span class="section-tag slide-in">What We Offer</span>
+    <h2 class="section-title slide-in" data-type="scroll">Our Services</h2>
+    <p class="section-sub slide-in-right">From quick taxi rides to full-day pilgrimage tours, we cover every transport need for visitors to the Chittorgarh region.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card slide-in stagger-1">
+      <div class="service-icon">🚕</div>
+      <div class="service-name">Local Taxi Service</div>
+      <div class="service-desc">Quick, reliable Ertiga taxi for local rides within Bhadsoda, Bhadesar, Chittorgarh and nearby villages.</div>
+      <ul class="service-features">
+        <li>Pickup &amp; drop at Sanwariya Mandir</li>
+        <li>AC Ertiga — spacious &amp; comfortable</li>
+        <li>Affordable metered fares</li>
+        <li>24/7 availability</li>
+      </ul>
+    </div>
+    <div class="service-card slide-in stagger-2">
+      <div class="service-icon">🚌</div>
+      <div class="service-name">Bus Tours &amp; Groups</div>
+      <div class="service-desc">Mini and large buses for group pilgrimages, school trips, picnics and corporate travel across Rajasthan.</div>
+      <ul class="service-features">
+        <li>Mini buses (15–30 seats)</li>
+        <li>Large buses (35–50 seats)</li>
+        <li>AC &amp; Non-AC options</li>
+        <li>Special group discounts</li>
+      </ul>
+    </div>
+    <div class="service-card slide-in stagger-3">
+      <div class="service-icon">🛕</div>
+      <div class="service-name">Pilgrimage Tour Packages</div>
+      <div class="service-desc">Specially designed packages covering all major temples and holy sites of Rajasthan.</div>
+      <ul class="service-features">
+        <li>Sanwariya Seth Ji Darshan</li>
+        <li>Chittorgarh Fort &amp; Temples</li>
+        <li>Nathdwara, Udaipur, Pushkar</li>
+        <li>Customizable itineraries</li>
+      </ul>
+    </div>
+    <div class="service-card slide-in stagger-4">
+      <div class="service-icon">🏖️</div>
+      <div class="service-name">Picnic Tours</div>
+      <div class="service-desc">Enjoy a fun day out with family or friends — we'll handle all the transport, you enjoy the outing.</div>
+      <ul class="service-features">
+        <li>Day picnic packages</li>
+        <li>Family &amp; school groups</li>
+        <li>Flexible pickup &amp; drop</li>
+        <li>Bus or taxi as per group size</li>
+      </ul>
+    </div>
+    <div class="service-card slide-in stagger-5">
+      <div class="service-icon">💍</div>
+      <div class="service-name">Marriage &amp; Functions</div>
+      <div class="service-desc">Large bus fleet for baarats, wedding guests and family functions — comfortable and on time.</div>
+      <ul class="service-features">
+        <li>Decorated vehicles on request</li>
+        <li>Full fleet arrangement</li>
+        <li>Guest pickup coordination</li>
+        <li>Flexible packages</li>
+      </ul>
+    </div>
+    <div class="service-card slide-in stagger-6">
+      <div class="service-icon">✈️</div>
+      <div class="service-name">Airport &amp; Station Transfers</div>
+      <div class="service-desc">Comfortable and timely transfers to/from Udaipur Airport and Chittorgarh Railway Station.</div>
+      <ul class="service-features">
+        <li>Chittorgarh Railway Station</li>
+        <li>Udaipur Airport transfer</li>
+        <li>On-time guaranteed</li>
+        <li>Fixed transparent pricing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet">
+  <div class="text-center">
+    <span class="section-tag slide-in">Our Vehicles</span>
+    <h2 class="section-title slide-in" data-type="scroll">Our Fleet</h2>
+    <p class="section-sub slide-in-right">Well-maintained, clean and comfortable vehicles for every journey — from a solo pilgrim to a large wedding party.</p>
+  </div>
+  <div class="fleet-grid">
+    <div class="fleet-card slide-in stagger-1">
+      <div class="fleet-img">🚗<div class="fleet-badge">Taxi – Available Now</div></div>
+      <div class="fleet-info">
+        <div class="fleet-name">Maruti Suzuki Ertiga</div>
+        <div class="fleet-cap">👥 Upto 7 Passengers</div>
+        <div class="fleet-tags">
+          <span class="fleet-tag">AC</span><span class="fleet-tag">Spacious</span>
+          <span class="fleet-tag">Local Rides</span><span class="fleet-tag">Outstation Trips</span>
+        </div>
+      </div>
+    </div>
+    <div class="fleet-card slide-in stagger-2">
+      <div class="fleet-img">🚐<div class="fleet-badge">Groups – Picnic &amp; Tours</div></div>
+      <div class="fleet-info">
+        <div class="fleet-name">Mini Bus</div>
+        <div class="fleet-cap">👥 15 – 30 Passengers</div>
+        <div class="fleet-tags">
+          <span class="fleet-tag">AC &amp; Non-AC</span><span class="fleet-tag">Picnic Tours</span>
+          <span class="fleet-tag">Pilgrimage Groups</span><span class="fleet-tag">School Trips</span>
+        </div>
+      </div>
+    </div>
+    <div class="fleet-card slide-in stagger-3">
+      <div class="fleet-img">🚌<div class="fleet-badge">Large Groups – Functions</div></div>
+      <div class="fleet-info">
+        <div class="fleet-name">Large Bus</div>
+        <div class="fleet-cap">👥 35 – 50 Passengers</div>
+        <div class="fleet-tags">
+          <span class="fleet-tag">AC &amp; Non-AC</span><span class="fleet-tag">Marriage Functions</span>
+          <span class="fleet-tag">Long Tours</span><span class="fleet-tag">Events</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS — FIX 3: Real place photos as card backgrounds -->
+<section id="destinations">
+  <div class="text-center">
+    <span class="section-tag slide-in">We Cover</span>
+    <h2 class="section-title slide-in" data-type="scroll">Popular Destinations</h2>
+    <p class="section-sub slide-in-right">We operate across all major pilgrimage and tourist sites in Rajasthan and neighboring states.</p>
+  </div>
+  <div class="dest-grid">
+
+    <div class="dest-card slide-in stagger-1">
+      <div class="dest-tag">🛕 Pilgrimage</div>
+      <div class="dest-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Sanwariya_Seth_temple%2C_Chittorgarh.jpg/1280px-Sanwariya_Seth_temple%2C_Chittorgarh.jpg'); background-color:#8B6914;"></div>
+      <div class="dest-photo-overlay"></div>
+      <div class="dest-body"><div class="dest-name">Sanwariya Seth Ji</div><div class="dest-dist">📍 Bhadsoda — Base Location</div></div>
+    </div>
+
+    <div class="dest-card slide-in stagger-2">
+      <div class="dest-tag">🏰 Heritage</div>
+      <div class="dest-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Chittorgarh_Fort.jpg/1280px-Chittorgarh_Fort.jpg'); background-color:#7a6040;"></div>
+      <div class="dest-photo-overlay"></div>
+      <div class="dest-body"><div class="dest-name">Chittorgarh Fort</div><div class="dest-dist">📍 ~35 km from Bhadsoda</div></div>
+    </div>
+
+    <div class="dest-card slide-in stagger-3">
+      <div class="dest-tag">🌊 Lake City</div>
+      <div class="dest-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Lake_Pichola_with_City_Palace.jpg/1280px-Lake_Pichola_with_City_Palace.jpg'); background-color:#2a5a7a;"></div>
+      <div class="dest-photo-overlay"></div>
+      <div class="dest-body"><div class="dest-name">Udaipur</div><div class="dest-dist">📍 ~115 km away</div></div>
+    </div>
+
+    <div class="dest-card slide-in stagger-4">
+      <div class="dest-tag">🛕 Pilgrimage</div>
+      <div class="dest-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Nathdwara_Temple.jpg/1280px-Nathdwara_Temple.jpg'); background-color:#8B5C14;"></div>
+      <div class="dest-photo-overlay"></div>
+      <div class="dest-body"><div class="dest-name">Nathdwara</div><div class="dest-dist">📍 Shrinathji Temple</div></div>
+    </div>
+
+    <div class="dest-card slide-in stagger-5">
+      <div class="dest-tag">🌹 Holy</div>
+      <div class="dest-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Brahma_Temple_Pushkar.jpg/1280px-Brahma_Temple_Pushkar.jpg'); background-color:#6a4a2a;"></div>
+      <div class="dest-photo-overlay"></div>
+      <div class="dest-body"><div class="dest-name">Pushkar</div><div class="dest-dist">📍 Brahma Temple</div></div>
+    </div>
+
+    <div class="dest-card slide-in stagger-6">
+      <div class="dest-tag">✨ Dargah</div>
+      <div class="dest-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Dargah_Sharif%2C_Ajmer.jpg/1280px-Dargah_Sharif%2C_Ajmer.jpg'); background-color:#5a4530;"></div>
+      <div class="dest-photo-overlay"></div>
+      <div class="dest-body"><div class="dest-name">Ajmer Sharif</div><div class="dest-dist">📍 Dargah Pilgrimage</div></div>
+    </div>
+
+    <div class="dest-card slide-in stagger-7">
+      <div class="dest-tag">🏯 Pink City</div>
+      <div class="dest-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Hawa_Mahal_Jaipur_Rajasthan.jpg/1280px-Hawa_Mahal_Jaipur_Rajasthan.jpg'); background-color:#c4704a;"></div>
+      <div class="dest-photo-overlay"></div>
+      <div class="dest-body"><div class="dest-name">Jaipur</div><div class="dest-dist">📍 Hawa Mahal, Pink City</div></div>
+    </div>
+
+    <div class="dest-card slide-in stagger-8">
+      <div class="dest-tag">🏜️ Blue City</div>
+      <div class="dest-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Mehrangarh_Fort_Jodhpur_Rajasthan.jpg/1280px-Mehrangarh_Fort_Jodhpur_Rajasthan.jpg'); background-color:#4a5a7a;"></div>
+      <div class="dest-photo-overlay"></div>
+      <div class="dest-body"><div class="dest-name">Jodhpur</div><div class="dest-dist">📍 Mehrangarh Fort</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="text-center">
+    <span class="section-tag slide-in">Why Choose Us</span>
+    <h2 class="section-title slide-in" data-type="scroll" style="color:white">Why Tourists Trust Us</h2>
+    <p class="section-sub slide-in-right" style="color:#ccc">We've been the go-to transport partner for pilgrims and travellers around Sanwariya Setji Mandir for years.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card slide-in stagger-1"><div class="why-icon">🕐</div><div class="why-title">24/7 Availability</div><div class="why-desc">Available round the clock, including early morning darshan times and late-night return trips.</div></div>
+    <div class="why-card slide-in stagger-2"><div class="why-icon">💰</div><div class="why-title">Transparent Pricing</div><div class="why-desc">No hidden charges. Fixed rates for all standard routes. Get a quote before you book.</div></div>
+    <div class="why-card slide-in stagger-3"><div class="why-icon">🛡️</div><div class="why-title">Safe &amp; Reliable</div><div class="why-desc">All drivers verified, licensed and experienced. Vehicles regularly serviced and sanitized.</div></div>
+    <div class="why-card slide-in stagger-4"><div class="why-icon">🗺️</div><div class="why-title">Local Expertise</div><div class="why-desc">Born and raised here — we know every route, shortcut, temple, and the best local dhabas!</div></div>
+    <div class="why-card slide-in stagger-5"><div class="why-icon">📱</div><div class="why-title">Easy Booking</div><div class="why-desc">Book via phone call or WhatsApp. Confirmation in minutes — no complicated process.</div></div>
+    <div class="why-card slide-in stagger-6"><div class="why-icon">🌟</div><div class="why-title">Trusted by Thousands</div><div class="why-desc">Hundreds of happy pilgrims and tourists trust us every month for a comfortable journey.</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-visual slide-in">
+      <div class="about-circle">🚌</div>
+    </div>
+    <div>
+      <span class="section-tag slide-in-right">About Us</span>
+      <h2 class="section-title slide-in-right" data-type="scroll">Meet Kailash Choudhary<br/>— Your Travel Partner</h2>
+      <p class="section-sub slide-in-right">Mewar Tour and Travels is owned and operated by <strong>Kailash Choudhary</strong>, based at Bhadsoda, right near the famous Sanwariya Seth Ji Mandir in Bhadesar, Chittorgarh. We take pride in being one of the most trusted names in local transport for pilgrims and tourists visiting this holy region.</p>
+      <ul class="about-list">
+        <li class="slide-in-right stagger-1"><span class="icon">📍</span><span>Located in Bhadsoda village, steps from Sanwariya Seth Ji Mandir — we understand the needs of every pilgrim who visits.</span></li>
+        <li class="slide-in-right stagger-2"><span class="icon">🚗</span><span>We offer comfortable Ertiga taxi for small family trips, and mini &amp; large buses for group tours, picnics, and marriage functions.</span></li>
+        <li class="slide-in-right stagger-3"><span class="icon">🤝</span><span>Kailash ji personally ensures every vehicle is clean, well-maintained and every driver is punctual and trustworthy.</span></li>
+        <li class="slide-in-right stagger-4"><span class="icon">📞</span><span>Just one call or WhatsApp away — reach us at <strong>97844 10395</strong> for instant booking.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="text-center">
+    <span class="section-tag slide-in">Get In Touch</span>
+    <h2 class="section-title slide-in" data-type="scroll">Book Your Ride Today</h2>
+    <p class="section-sub slide-in-right">Fill the form below or simply call / WhatsApp us to get an instant quote and booking confirmation.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="slide-in">
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📞</div>
+        <div>
+          <div class="contact-info-label">Call Kailash Choudhary</div>
+          <div class="contact-info-value"><a href="tel:+919784410395" style="color:inherit;text-decoration:none;">📱 97844 10395</a></div>
+          <div class="contact-info-value" style="margin-top:4px"><a href="tel:+917976088528" style="color:inherit;text-decoration:none;">📱 79760 88528</a></div>
+          <div class="contact-info-note">Available 24 hours, 7 days a week</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📍</div>
+        <div>
+          <div class="contact-info-label">Our Location</div>
+          <div class="contact-info-value">Bhadsoda, Bhadesar</div>
+          <div class="contact-info-note">Near Sanwariya Seth Ji Mandir, Chittorgarh, Rajasthan</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">⏰</div>
+        <div>
+          <div class="contact-info-label">Available</div>
+          <div class="contact-info-value">Open 24/7</div>
+          <div class="contact-info-note">Including early darshan hours and festivals</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">✉️</div>
+        <div>
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-value">mewartourandtravels@gmail.com</div>
+          <div class="contact-info-note">We reply within a few hours</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form slide-in-right">
+      <div class="form-title">Send Us an Enquiry</div>
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="e.g. Ramesh Sharma"/></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"/></div>
+      </div>
+      <div class="form-group">
+        <label>Type of Service</label>
+        <select>
+          <option value="">– Select a Service –</option>
+          <option>Local Taxi Ride (Ertiga)</option>
+          <option>Mini Bus – Group / Picnic</option>
+          <option>Large Bus – Tour / Function</option>
+          <option>Pilgrimage Tour Package</option>
+          <option>Marriage / Baarat Transport</option>
+          <option>Airport / Station Transfer</option>
+          <option>Rajasthan Tour Package</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Pickup Date</label><input type="date"/></div>
+        <div class="form-group"><label>No. of Passengers</label><input type="number" placeholder="e.g. 4" min="1"/></div>
+      </div>
+      <div class="form-group"><label>Message / Requirements</label><textarea placeholder="Tell us your pickup location, destination, any special requirements..."></textarea></div>
+      <button class="form-submit" onclick="alert('Shukriya! Kailash ji will contact you shortly. You can also WhatsApp for faster response.')">📩 Send Enquiry</button>
+      <a href="https://wa.me/919784410395?text=Hello%20Kailash%20ji%2C%20I%20want%20to%20book%20a%20taxi%2Fbus%20from%20Sanwariya%20Mandir" class="whatsapp-btn" target="_blank">
+        💬 Book Instantly on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-wrap"><span class="lotus">🚗</span><span class="brand-text">Mewar Tour and Travels</span></div>
+      <p>Owned by <strong style="color:var(--gold)">Kailash Choudhary</strong>. Ertiga taxi, mini bus &amp; large bus services near Sanwariya Seth Ji Mandir, Bhadsoda, Bhadesar, Chittorgarh. Available for tours, picnics &amp; marriage functions across Rajasthan.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#fleet">Our Fleet</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact &amp; Booking</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Popular Routes</h4>
+      <ul>
+        <li><a href="#contact">Bhadsoda → Chittorgarh</a></li>
+        <li><a href="#contact">Bhadsoda → Udaipur</a></li>
+        <li><a href="#contact">Bhadsoda → Nathdwara</a></li>
+        <li><a href="#contact">Bhadsoda → Pushkar</a></li>
+        <li><a href="#contact">Bhadsoda → Jaipur</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Mewar Tour and Travels &nbsp;|&nbsp; Prop. Kailash Choudhary &nbsp;|&nbsp; Bhadsoda, Bhadesar, Chittorgarh, Rajasthan &nbsp;|&nbsp; 🙏 Jai Sanwariya Seth Ji</p>
+  </div>
+</footer>
+
+<script>
+  /* ── SMOOTH SCROLL for Explore Services ── */
+  function smoothTo(e, id) {
+    e.preventDefault();
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ── SCROLL OBSERVER for slide-in animations ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.dataset.type === 'scroll') startTypewriter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14 });
+
+  document.querySelectorAll('.slide-in, .slide-in-right, .slide-up').forEach(el => observer.observe(el));
+
+  /* ── TYPEWRITER for section titles ── */
+  function startTypewriter(el) {
+    const text = el.textContent;
+    el.setAttribute('data-full', text);
+    el.textContent = '';
+    el.classList.add('typewriter');
+    let i = 0;
+    function type() {
+      if (i < text.length) {
+        el.textContent += text[i++];
+        setTimeout(type, 36);
+      } else {
+        el.classList.add('typing-done');
+      }
+    }
+    type();
+  }
+
+  /* ── HAMBURGER close on link click ── */
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
